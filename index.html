@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 2026</title>
+
+<!-- html2canvas -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+/* ===== Global ===== */
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #0b3d2e, #14532d, #7a1f1f);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Snow dots */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 90px 90px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* ===== Container ===== */
+.container {
+  padding: 20px;
+}
+
+/* ===== Card ===== */
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  max-width: 360px;
+  padding: 20px;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  text-align: center;
+}
+
+/* Santa image */
+.card img {
+  width: 100%;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+
+/* Text */
+h1 {
+  color: #8b0000;
+  margin: 10px 0;
+}
+
+h2 {
+  margin: 6px 0 12px;
+  color: #333;
+}
+
+.year {
+  color: goldenrod;
+  font-weight: bold;
+}
+
+p {
+  line-height: 1.7;
+  color: #444;
+  font-size: 20px;
+  
+}
+
+h3 {
+  margin-top: 15px;
+  color: #8b0000;
+}
+
+/* ===== Controls ===== */
+.controls {
+  margin-top: 15px;
+  text-align: center;
+  
+}
+.controls input {
+  width: 90%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 14px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+}
+
+<div class="footer">
+  Made with 🤍 by <span>Bola Adel</span>
+</div>
+
+input {
+  width: 85%;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #8b0000;
+  color: white;
+  cursor: pointer;
+  margin: 5px;
+  font-size: 14px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  .card {
+    max-width: 92%;
+  }
+}
+.footer {
+  margin-top: 14px;
+  font-size: 20px;
+  color: #fefefe;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.footer span {
+  font-weight: bold;
+  color: #ffd700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card" id="card">
+    <img src="santa.jpg" alt="Santa Claus">
+
+    <h1>Merry 🎄 Christmas</h1>
+    <h2 id="username">🤍 صديقي </h2>
+
+    <p>
+      ✨ ومع بداية عام <span class="year">2026</span><br>
+      أتمنالك سنة أهدى، أنجح،<br>
+      وأقرب لكل حلم تتمناه 🤍<br><br>
+      سنة جديدة… قلب جديد<br>
+      فرص أحلى ✨
+    </p>
+
+    <h3>Happy New Year 2026 🎆</h3>
+  </div>
+
+  <div class="controls">
+    <input type="text" id="nameInput" placeholder=" اكتب اسمك">
+    <br>
+    <button onclick="generate()">اعمل التهنئة</button>
+    <button onclick="downloadImage()">تحميل كصورة</button>
+  </div>
+  <div class="footer">
+  Made with 🤍 by <span>Bola Adel</span>
+</div>
+
+</div>
+
+<script>
+// Generate name
+function generate() {
+  const name = document.getElementById("nameInput").value.trim();
+  document.getElementById("username").innerText =
+    name ?  " 🤍 " +name : " 🤍 صديقي  ";
+}
+
+// Download as image
+function downloadImage() {
+  html2canvas(document.getElementById("card"), {
+    backgroundColor: "#ffffff",
+    scale: 2,
+    useCORS: true
+  }).then(canvas => {
+    const link = document.createElement("a");
+    link.download = "Christmas-2026.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+</script>
+
+</body>
+</html>
